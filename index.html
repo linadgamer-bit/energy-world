@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Электроэнергетика | География</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07111e;
+    color: white;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b1929;
+    border-bottom: 1px solid #18334b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #42e8a3;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #42e8a3;
+}
+
+.hero {
+    min-height: 550px;
+    padding: 120px 10%;
+    background:
+    linear-gradient(90deg, #07111e 20%, #07111ecc 65%, #07111e88),
+    url("https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    color: #42e8a3;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #42e8a3;
+}
+
+.hero p {
+    color: #b7c6d8;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 28px;
+    background: #42e8a3;
+    color: #06131d;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #42e8a366;
+}
+
+section {
+    padding: 85px 9%;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #8da2b8;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.stat {
+    background: #102238;
+    padding: 28px;
+    border: 1px solid #24425b;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.stat:hover, .card:hover {
+    transform: translateY(-7px);
+    border-color: #42e8a3;
+}
+
+.stat h2 {
+    color: #42e8a3;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: #a8b9c9;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #102238;
+    padding: 27px;
+    border-radius: 15px;
+    border: 1px solid #24425b;
+    transition: .3s;
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #42e8a3;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #a8b9c9;
+    line-height: 1.7;
+}
+
+.kyrgyzstan {
+    background: #0c1b2c;
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+    align-items: center;
+}
+
+.feature img {
+    width: 100%;
+    border-radius: 15px;
+    border: 1px solid #42e8a3;
+}
+
+.feature h3 {
+    color: #42e8a3;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.feature p {
+    color: #b7c6d8;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.quiz {
+    background: #102238;
+    border: 1px solid #24425b;
+    border-radius: 18px;
+    padding: 35px;
+    max-width: 750px;
+}
+
+.question {
+    font-size: 21px;
+    margin: 20px 0;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #172d43;
+    color: white;
+    border: 1px solid #34516b;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.answer:hover {
+    border-color: #42e8a3;
+    background: #1d3d51;
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: .85;
+}
+
+.correct {
+    background: #145c40 !important;
+    border-color: #42e8a3 !important;
+}
+
+.wrong {
+    background: #672e36 !important;
+    border-color: #ff7070 !important;
+}
+
+#feedback {
+    margin-top: 20px;
+    color: #42e8a3;
+    font-weight: bold;
+}
+
+#next {
+    display: none;
+}
+
+.progress {
+    height: 7px;
+    background: #263e55;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #42e8a3;
+    transition: .3s;
+}
+
+footer {
+    background: #050c15;
+    padding: 35px;
+    text-align: center;
+    color: #8297aa;
+    line-height: 2;
+}
+
+footer span {
+    color: #42e8a3;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    .hero {
+        padding: 90px 7%;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚡ ENERGY WORLD</div>
+
+    <nav>
+        <a href="#about">О теме</a>
+        <a href="#types">Виды</a>
+        <a href="#kg">Кыргызстан</a>
+        <a href="#quiz">Тест</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="tag">ГЕОГРАФИЯ • ОБРАЗОВАТЕЛЬНЫЙ ПРОЕКТ</div>
+
+        <h1>
+            ЭНЕРГИЯ<br>
+            <span>БУДУЩЕГО</span>
+        </h1>
+
+        <p>
+            Электроэнергетика — одна из важнейших отраслей
+            современного мира. Она обеспечивает работу городов,
+            заводов, транспорта и технологий.
+        </p>
+
+        <a href="#about" class="btn">Начать изучение →</a>
+    </div>
+</div>
+
+<section id="about">
+    <h2 class="section-title">Электроэнергетика мира</h2>
+
+    <p class="section-subtitle">
+        Электроэнергетика — отрасль энергетики, которая занимается
+        производством, передачей и распределением электрической энергии.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h2>01</h2>
+            <p>Производство электричества</p>
+        </div>
+
+        <div class="stat">
+            <h2>02</h2>
+            <p>Передача по электросетям</p>
+        </div>
+
+        <div class="stat">
+            <h2>03</h2>
+            <p>Распределение потребителям</p>
+        </div>
+
+        <div class="stat">
+            <h2>04</h2>
+            <p>Использование энергии</p>
+        </div>
+    </div>
+</section>
+
+<section id="types">
+    <h2 class="section-title">Виды электростанций</h2>
+
+    <p class="section-subtitle">
+        Электрическую энергию можно получать разными способами.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">💧</div>
+            <h3>ГЭС</h3>
+            <p>
+                Гидроэлектростанции используют энергию движущейся
+                воды для производства электричества.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔥</div>
+            <h3>ТЭС</h3>
+            <p>
+                Тепловые электростанции получают энергию при сжигании
+                топлива: угля, газа или мазута.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☢️</div>
+            <h3>АЭС</h3>
+            <p>
+                Атомные электростанции используют энергию,
+                выделяющуюся при ядерных реакциях.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☀️</div>
+            <h3>Солнечные станции</h3>
+            <p>
+                Используют солнечный свет для получения
+                электрической энергии.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌬️</div>
+            <h3>Ветровые станции</h3>
+            <p>
+                Превращают энергию ветра в электричество
+                с помощью специальных турбин.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌋</div>
+            <h3>Геотермальные</h3>
+            <p>
+                Используют тепло, которое находится
+                внутри Земли.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="kyrgyzstan" id="kg">
+
+    <h2 class="section-title">Энергетика Кыргызстана 🇰🇬</h2>
+
+    <p class="section-subtitle">
+        Кыргызстан обладает большими гидроэнергетическими ресурсами
+        благодаря горным рекам.
+    </p>
+
+    <div class="feature">
+
+        <div>
+            <h3>Токтогульская ГЭС</h3>
+
+            <p>
+                Токтогульская ГЭС расположена на реке Нарын
+                в Джалал-Абадской области Кыргызстана.
+            </p>
+
+            <p>
+                Это крупнейшая гидроэлектростанция страны.
+                Она играет важную роль в обеспечении Кыргызстана
+                электрической энергией.
+            </p>
+
+            <p>
+                Водохранилище станции помогает регулировать
+                сток реки Нарын.
+            </p>
+
+            <p>
+                <b>Значение:</b> производство электроэнергии,
+                регулирование водных ресурсов и поддержка
+                энергетической системы страны.
+            </p>
+        </div>
+
+        <img
+        src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=900"
+        alt="Гидроэлектростанция">
+    </div>
+
+</section>
+
+<section>
+    <h2 class="section-title">Почему электроэнергетика важна?</h2>
+
+    <p class="section-subtitle">
+        Без электричества невозможно представить современную жизнь.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🏠</div>
+            <h3>Для населения</h3>
+            <p>Освещение домов, отопление и бытовая техника.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏭</div>
+            <h3>Для промышленности</h3>
+            <p>Работа заводов, оборудования и предприятий.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚆</div>
+            <h3>Для транспорта</h3>
+            <p>Электропоезда, метро и электрический транспорт.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Для технологий</h3>
+            <p>Компьютеры, интернет, связь и современные устройства.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="quiz">
+
+    <h2 class="section-title">Проверь свои знания 🧠</h2>
+
+    <p class="section-subtitle">
+        Пройди тест и проверь, насколько хорошо ты усвоил тему.
+    </p>
+
+    <div class="quiz">
+
+        <div id="number">Вопрос 1 из 6</div>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+
+        <div id="answers"></div>
+
+        <div id="feedback"></div>
+
+        <button class="btn" id="next" onclick="nextQuestion()">
+            Следующий вопрос →
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+</section>
+
+<footer>
+    <p>⚡ <span>ENERGY WORLD</span> — География</p>
+    <p>Образовательный проект по теме «Электроэнергетика»</p>
+    <p>Выполнил: __________________</p>
+    <p>2026</p>
+</footer>
+
+<script>
+
+const questions = [
+    {
+        q: "Что изучает электроэнергетика?",
+        a: [
+            "Производство, передачу и распределение электричества",
+            "Только добычу нефти",
+            "Изучение климата",
+            "Выращивание растений"
+        ],
+        correct: 0
+    },
+    {
+        q: "Какой природный ресурс использует ГЭС?",
+        a: ["Уголь", "Воду", "Нефть", "Природный газ"],
+        correct: 1
+    },
+    {
+        q: "Как расшифровывается ТЭС?",
+        a: [
+            "Технологическая энергетическая система",
+            "Тепловая электростанция",
+            "Транспортная электросеть",
+            "Техническая система энергии"
+        ],
+        correct: 1
+    },
+    {
+        q: "На какой реке расположена Токтогульская ГЭС?",
+        a: ["Чу", "Талас", "Нарын", "Карадарья"],
+        correct: 2
+    },
+    {
+        q: "Какой источник энергии является возобновляемым?",
+        a: ["Уголь", "Нефть", "Газ", "Солнечный свет"],
+        correct: 3
+    },
+    {
+        q: "Для чего нужны линии электропередачи?",
+        a: [
+            "Для передачи электроэнергии",
+            "Для добычи угля",
+            "Для очистки воды",
+            "Для производства нефти"
+        ],
+        correct: 0
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+
+    answered = false;
+
+    let q = questions[current];
+
+    document.getElementById("number").textContent =
+        `Вопрос ${current + 1} из ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        (current / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent = q.q;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next").style.display = "none";
+
+    let answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(index, button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    let q = questions[current];
+
+    let buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach((btn, i) => {
+
+        btn.disabled = true;
+
+        if (i === q.correct) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    if (index === q.correct) {
+
+        score++;
+
+        document.getElementById("feedback").textContent =
+            "✓ Правильно! Отличная работа.";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "✗ Неверно. Правильный ответ выделен зелёным.";
+
+    }
+
+    document.getElementById("next").style.display = "inline-block";
+
+    if (current === questions.length - 1) {
+        document.getElementById("next").textContent = "Узнать результат";
+    }
+
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if (current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        document.getElementById("question").style.display = "none";
+        document.getElementById("answers").style.display = "none";
+        document.getElementById("next").style.display = "none";
+        document.getElementById("feedback").style.display = "none";
+        document.getElementById("progressBar").style.width = "100%";
+
+        let percent = Math.round(score / questions.length * 100);
+
+        let message = "";
+
+        if (score >= 5) {
+            message = "Отлично! Ты прекрасно знаешь тему! 🏆";
+        } else if (score >= 3) {
+            message = "Хороший результат! Продолжай учиться! 👍";
+        } else {
+            message = "Повтори материал и попробуй ещё раз! 📚";
+        }
+
+        document.getElementById("number").textContent = "Тест завершён!";
+
+        document.getElementById("result").innerHTML = `
+            <h2 style="color:#42e8a3;font-size:45px">${score}/${questions.length}</h2>
+            <h3>${percent}% правильных ответов</h3>
+            <p style="margin:20px 0">${message}</p>
+            <button class="btn" onclick="location.reload()">
+                Пройти ещё раз
+            </button>
+        `;
+
+    }
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
